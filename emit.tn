@@ -184,7 +184,7 @@ fn emit_query(dbase: Database, d: Described) str:
     head = f"fn {q.name}(" + ", ".join(args) + ")"
     if lite:
         if q.cmd == "exec":
-            return out + f"{head} int:\n    conn.exec({sql}, {ps})\n    return conn.query(\"SELECT changes() AS n\", [])[0][\"n\"].to_int(0)\n"
+            return out + f"{head} int:\n    return conn.exec_count({sql}, {ps})\n"
         body = f"    _rows: [{row}] = []\n    conn.query_into({sql}, {ps}, &_rows)\n"
         if q.cmd == "one":
             return out + f"{head} Option[{item}]:\n{body}    if len(_rows) == 0:\n        return None\n    return Some(_rows[0]{pick})\n"
